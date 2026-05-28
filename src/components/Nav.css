@@ -1,0 +1,45 @@
+.nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 144px;
+}
+
+.nav-logo {
+  color: #000;
+  font-family: "Instrument Serif", serif;
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 100%;
+}
+
+.nav-links {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.nav-link {
+  font-family: "Public Sans", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 130%;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  padding: 24px 16px 16px;
+  border-radius: 0;
+  transition: opacity 0.2s;
+}
+
+.nav-link:hover {
+  opacity: 0.85;
+}
+
+.nav-projects { background: #FBC146; color: #000; }
+.nav-about    { background: #7A0F75; color: #FBC146; }
+.nav-talk     { background: #FB9683; color: #000; }
+.nav-resume   { background: #86103B; color: #FBC146; }

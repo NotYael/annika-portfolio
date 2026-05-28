@@ -1,0 +1,97 @@
+/* ── Section Layout ─────────────────────────────────────────────── */
+
+.wic {
+  display: flex;
+  min-height: 100svh;
+}
+
+
+/* ── Left Side ──────────────────────────────────────────────────── */
+
+.wic-left {
+  width: 50%;
+  background: #FAF7F2;
+  display: flex;
+  align-items: center;
+}
+
+.wic-text {
+  padding: 144px 98px 144px 144px;
+}
+
+.wic-title {
+  color: #000;
+  font-family: "Instrument Serif", serif;
+  font-size: 80px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 130%;
+  margin-bottom: 16px;
+}
+
+.wic-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wic-desc p {
+  color: #000;
+  font-family: "Public Sans", sans-serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 130%;
+}
+
+
+/* ── Right Side ─────────────────────────────────────────────────── */
+
+.wic-right {
+  width: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 144px 144px 144px 48px;
+}
+
+.wic-items {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.wic-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.wic-item-img {
+  width: 132px;
+  height: 132px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.wic-item-title {
+  color: #000;
+  font-family: "Public Sans", sans-serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.wic-item-desc {
+  color: #000;
+  font-family: "Public Sans", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 130%;
+}

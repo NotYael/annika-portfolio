@@ -1,0 +1,179 @@
+/* ── Icon Strip ─────────────────────────────────────────────────── */
+
+.contact-icon-strip {
+  width: 100%;
+  display: block;
+}
+
+
+/* ── Section Layout ─────────────────────────────────────────────── */
+
+.contact-inner {
+  display: flex;
+  gap: 24px;
+  background: #fff;
+}
+
+
+/* ── Left Side ──────────────────────────────────────────────────── */
+
+.contact-left {
+  width: 50%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 144px 36px 144px 144px;
+}
+
+.contact-left-top {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.contact-title {
+  color: #000;
+  font-family: "Instrument Serif", serif;
+  font-size: 80px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 100%;
+}
+
+.contact-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-desc p {
+  color: #000;
+  font-family: "Public Sans", sans-serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 130%;
+}
+
+.linkedin-btn {
+  display: inline-flex;
+  align-items: stretch;
+  text-decoration: none;
+}
+
+.linkedin-icon {
+  display: block;
+  width: auto;
+  object-fit: cover;
+}
+
+.linkedin-btn span {
+  background: #FAF7F2;
+  padding: 16px;
+  overflow: hidden;
+  color: #072954;
+  text-overflow: ellipsis;
+  font-family: "Public Sans", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%;
+  letter-spacing: 1.6px;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: auto;
+  text-underline-offset: auto;
+  text-underline-position: from-font;
+  text-transform: uppercase;
+}
+
+
+/* ── Right Side ─────────────────────────────────────────────────── */
+
+.contact-right {
+  width: 50%;
+  background: #F1D9CE;
+  padding: 144px 144px 144px 74px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  color: #000;
+  font-family: "Public Sans", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 110%;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.form-input {
+  width: 100%;
+  background: #fff;
+  border: none;
+  padding: 14px 16px;
+  font-family: "Public Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #000;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.form-input::placeholder {
+  color: #aaa;
+}
+
+.form-textarea {
+  width: 100%;
+  background: #fff;
+  border: none;
+  padding: 14px 16px;
+  font-family: "Public Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #000;
+  outline: none;
+  resize: none;
+  min-height: 160px;
+  box-sizing: border-box;
+}
+
+.form-textarea::placeholder {
+  color: #aaa;
+}
+
+.form-submit {
+  width: 100%;
+  background: #A0214F;
+  color: #fff;
+  border: none;
+  padding: 20px;
+  font-family: "Public Sans", sans-serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.form-submit:hover {
+  opacity: 0.9;
+}

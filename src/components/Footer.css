@@ -1,0 +1,65 @@
+.footer {
+  position: relative;
+  background-color: #FAF7F2;
+  background-image: url('/footer-bg.png');
+  background-size: 120%;
+  background-position: calc(50% + 100px) calc(50% + 20px);
+  overflow: hidden;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 144px;
+}
+
+/* ── Left Side ──────────────────────────────────────────────────── */
+
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-title {
+  color: #000;
+  font-family: "Instrument Serif", serif;
+  font-size: 96px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 130%;
+}
+
+.footer-desc {
+  color: #000;
+  font-family: "Public Sans", sans-serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: 130%;
+}
+
+/* ── Right Nav ──────────────────────────────────────────────────── */
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-nav-link {
+  color: #000;
+  font-family: "Public Sans", sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 130%;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  transition: opacity 0.2s;
+}
+
+.footer-nav-link:hover {
+  opacity: 0.6;
+}
