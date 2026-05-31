@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import './ProjectsSection.css'
 
 const filters = [
@@ -51,7 +52,7 @@ export default function ProjectsSection() {
             {projects
               .filter((_, i) => i % 3 === colIndex)
               .map((p) => (
-                <div key={p.id} className="projects-card">
+                <Link key={p.id} to={`/project/${p.id}`} className="projects-card">
                   <div className="projects-card-image-wrapper">
                     <img src={p.img} alt="project" className="projects-card-img" />
                   </div>
@@ -59,7 +60,7 @@ export default function ProjectsSection() {
                     <h3 className="projects-card-title">{p.title}</h3>
                     <p className="projects-card-desc">{p.desc}</p>
                   </div>
-                </div>
+                </Link>
               ))}
           </div>
         ))}
