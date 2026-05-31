@@ -1,6 +1,8 @@
 import Nav from './components/Nav'
 import IntroSection from './components/IntroSection'
 import WhatICreate from './components/WhatICreate'
+import ProjectsSection from './components/ProjectsSection'
+import AboutSection from './components/AboutSection'
 import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
 import './App.css'
@@ -14,6 +16,8 @@ function App() {
       </div>
       <div className="scroll-over">
         <WhatICreate />
+        <ProjectsSection />
+        <AboutSection />
         <ContactSection />
         <Footer />
       </div>
