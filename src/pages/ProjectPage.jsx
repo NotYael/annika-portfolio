@@ -1,41 +1,33 @@
 import { useParams, Link } from 'react-router-dom'
 import Footer from '../components/Footer'
+import { projectById } from '../data/projects'
+import { categoryById } from '../data/categories'
 import './ProjectPage.css'
-
-const projectData = {
-  title: 'PINO Portal',
-  description: 'In everything I do, I hope to create experiences that feel thoughtful, human, and quietly memorable.',
-  categories: ['/layout.png', '/graphics.png'],
-  timeline: 'Residential',
-  team: ['x1 designer', 'x1 developer'],
-  focus: ['UX Research', 'Interface Design', 'Prototyping'],
-  image: '/sample-project.png',
-}
 
 export default function ProjectPage() {
   const { id } = useParams()
-  const project = projectData
+  const project = projectById(id)
 
   return (
     <div className="pp-wrapper">
       <div className="pp-hero">
 
         <div className="pp-left">
-          <img src={project.image} alt={project.title} className="pp-image" />
+          <img src={project.img} alt={project.title} className="pp-image" />
         </div>
 
         <div className="pp-right">
           <div className="pp-nav">
             <div className="pp-nav-left">
-              <span className="pp-nav-projects">Projects /</span>
+              <span className="u-label pp-nav-projects">Projects /</span>
               <input
-                className="pp-nav-name"
+                className="u-label pp-nav-name"
                 defaultValue={project.title}
                 size={project.title.length}
                 readOnly
               />
             </div>
-            <Link to="/" className="pp-nav-back">Back to Gallery ←</Link>
+            <Link to="/" className="u-label pp-nav-back">Back to Gallery ←</Link>
           </div>
 
           <div className="pp-content">
@@ -45,14 +37,17 @@ export default function ProjectPage() {
             </div>
 
             <div className="pp-categories">
-              {project.categories.map((cat, i) => (
-                <img key={i} src={cat} alt="" className="pp-category-icon" />
-              ))}
+              {project.categoryIds.map((catId) => {
+                const cat = categoryById(catId)
+                return cat && (
+                  <img key={cat.id} src={cat.img} alt={cat.label} className="pp-category-icon" />
+                )
+              })}
             </div>
 
             <hr className="pp-divider" />
 
-            <p className="pp-description">{project.description}</p>
+            <p className="pp-description">{project.desc}</p>
 
             <div className="pp-meta">
               <div className="pp-meta-col">

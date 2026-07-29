@@ -1,0 +1,93 @@
+/* ═══════════════════════════════════════════════════════════════════
+   DESIGN TOKENS — the single source of truth for the visual language.
+
+   Change a value here and it lands everywhere at once. Component CSS
+   should always reach for a token before writing a literal.
+
+   ONE EXCEPTION: the 768px mobile breakpoint is NOT here. Custom
+   properties are illegal inside an @media prelude, so that number is
+   repeated literally in every component's mobile block and mirrored
+   in JS at src/constants.js. If it ever changes, change it in all of
+   them together.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Typefaces ─────────────────────────────────────────────────
+     Serif is reserved for display type — wordmark, section headings,
+     and the italic accents inside them. Everything else is sans. */
+  --font-serif: "Instrument Serif", serif;
+  --font-sans: "Public Sans", sans-serif;
+
+  /* ── Type scale ───────────────────────────────────────────────── */
+  --text-display: 128px;  /* intro headline (desktop) */
+  --text-hero: 96px;      /* footer wordmark */
+  --text-section: 80px;   /* every section heading */
+  --text-logo: 32px;      /* nav wordmark */
+  --text-lg: 24px;        /* lead paragraphs, card titles */
+  --text-md: 20px;        /* project metadata values */
+  --text-base: 16px;      /* body copy and labels */
+  --text-sm: 14px;        /* small copy (mostly mobile) */
+  --text-xs: 13px;        /* metadata labels */
+
+  /* Headings collapse to one shared size on mobile. */
+  --text-section-mobile: 48px;
+
+  /* ── Line height ──────────────────────────────────────────────── */
+  --line-tight: 100%;
+  --line-snug: 110%;
+  --line-body: 130%;   /* the default for nearly all text */
+  --line-loose: 140%;
+
+  /* ── Letter spacing ───────────────────────────────────────────────
+     Tracking is tied to the size it was drawn at — pair them. */
+  --tracking-xs: 1.3px;     /* with --text-xs */
+  --tracking-sm: 1.4px;     /* with --text-sm */
+  --tracking-label: 1.6px;  /* with --text-base */
+  --tracking-lg: 2.4px;     /* with --text-lg */
+
+  /* ── Palette ──────────────────────────────────────────────────────
+     Named by hue, not by role: the same yellow is a background in the
+     nav and a foreground on the project page, so a role name would
+     lie. Roles are noted in the comments instead. */
+  --color-ink: #000;          /* all body text */
+  --color-white: #fff;        /* default page surface */
+  --color-cream: #FAF7F2;     /* alternate surface: about, what-i-create, footer */
+  --color-blush: #F4E2E5;     /* project card reveal */
+  --color-peach: #F1D9CE;     /* contact form panel */
+  --color-yellow: #FBC146;    /* nav accent + project-page nav */
+  --color-purple: #7A0F75;    /* nav accent */
+  --color-coral: #FB9683;     /* nav accent */
+  --color-wine: #86103B;      /* nav accent */
+  --color-crimson: #A0214F;   /* primary action: submit, project-page crumb */
+  --color-navy: #072954;      /* LinkedIn wordmark */
+  --color-stone: #d0cdc8;     /* image placeholder backing */
+  --color-rule: #ccc;         /* hairline dividers */
+  --color-placeholder: #aaa;  /* form placeholder text */
+
+  /* ── Spacing scale ────────────────────────────────────────────── */
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+  --space-2xl: 64px;
+  --space-3xl: 80px;
+
+  /* ── Page frame ───────────────────────────────────────────────────
+     Every full-width section is inset by the gutter. Inner columns use
+     their own tighter values, which stay literal — they're one-offs
+     tuned per section, not part of a scale. */
+  --gutter: 144px;
+  --gutter-mobile: 20px;
+
+  /* ── Sizing ───────────────────────────────────────────────────── */
+  --icon-sm: 44px;    /* filter + project-page category icons */
+  --icon-md: 80px;    /* intro category buttons */
+  --icon-lg: 132px;   /* what-i-create thumbnails */
+  --screen-h: 100svh; /* small-viewport height; avoids mobile URL-bar jump */
+
+  /* ── Motion ───────────────────────────────────────────────────── */
+  --transition-fast: 0.2s;   /* hover feedback */
+  --transition-slow: 0.4s;   /* card reveal */
+}

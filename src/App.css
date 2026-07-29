@@ -1,3 +1,6 @@
+/* The intro sticks at the top while the rest of the page scrolls up and
+   over it. Two layers, so only the z-index matters here. */
+
 .page-wrapper {
   position: relative;
 }
@@ -12,4 +15,17 @@
 .scroll-over {
   position: relative;
   z-index: 1;
+}
+
+
+/* ── Mobile ─────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  /* Intro no longer fills the viewport on its own once the boxes are in
+     flow, so let it stretch to keep the scroll-over below the fold. */
+  .intro-sticky {
+    display: flex;
+    flex-direction: column;
+    min-height: var(--screen-h);
+  }
 }

@@ -1,17 +1,29 @@
+@import './styles/tokens.css';
+@import './styles/utilities.css';
+
+/* ═══════════════════════════════════════════════════════════════════
+   GLOBAL BASE
+
+   These defaults are relied on by every component, which is why you
+   won't find `margin: 0` on headings, `cursor: pointer` on buttons, or
+   `text-decoration: none` on links repeated in the component files.
+   Don't restate them there.
+   ═══════════════════════════════════════════════════════════════════ */
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--color-white);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
   width: 100%;
-  min-height: 100svh;
+  min-height: var(--screen-h);
 }
 
 h1, h2, h3, p {

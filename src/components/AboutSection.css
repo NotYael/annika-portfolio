@@ -1,72 +1,71 @@
 .about {
   display: flex;
-  min-height: 100svh;
+  min-height: var(--screen-h);
 }
+
 
 /* ── Left Side ──────────────────────────────────────────────────── */
 
+/* Right inset is tighter than the gutter so the copy stays clear of the
+   photo — same treatment as .wic-text. */
 .about-left {
   flex: 1;
-  background: #FAF7F2;
-  padding: 144px 98px 144px 144px;
+  background: var(--color-cream);
+  padding: var(--gutter) 98px var(--gutter) var(--gutter);
   display: flex;
   flex-direction: column;
-  gap: 80px;
+  gap: var(--space-3xl);
 }
 
 .about-header {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-sm);
 }
 
 .about-title {
-  color: #000;
-  font-family: "Instrument Serif", serif;
-  font-size: 80px;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-section);
   font-style: italic;
   font-weight: 400;
-  line-height: 130%;
-  margin: 0;
+  line-height: var(--line-body);
 }
 
 .about-tagline {
-  color: #000;
-  font-family: "Public Sans", sans-serif;
-  font-size: 16px;
-  font-style: normal;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
   font-weight: 300;
-  line-height: 130%;
-  margin: 0;
+  line-height: var(--line-body);
 }
 
 .about-tagline-link {
-  color: #000;
+  color: var(--color-ink);
   text-decoration: underline;
 }
 
 .about-body {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-md);
 }
 
 .about-main {
-  color: #000;
-  font-family: "Public Sans", sans-serif;
-  font-size: 24px;
-  font-style: normal;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
   font-weight: 300;
-  line-height: 130%;
-  margin: 0;
+  line-height: var(--line-body);
 }
+
 
 /* ── Right Side ─────────────────────────────────────────────────── */
 
 .about-right {
   width: 500px;
   flex-shrink: 0;
-  background: #FAF7F2;
+  background: var(--color-cream);
 }
 
 .about-photo {
@@ -74,4 +73,52 @@
   height: 100%;
   display: block;
   object-fit: cover;
+}
+
+
+/* ── Mobile ─────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .about {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* Dissolve the left column so the photo can slot between the header
+     and the body copy, which live inside it on desktop. */
+  .about-left {
+    display: contents;
+  }
+
+  .about-header {
+    order: 1;
+    background: var(--color-cream);
+    padding: var(--space-xl) var(--gutter-mobile) 40px;
+  }
+
+  .about-right {
+    order: 2;
+    width: 100%;
+  }
+
+  .about-body {
+    order: 3;
+    background: var(--color-cream);
+    padding: var(--space-lg) var(--gutter-mobile) 56px;
+  }
+
+  .about-title {
+    font-size: var(--text-section-mobile);
+  }
+
+  .about-main {
+    font-size: var(--text-base);
+  }
+
+  /* Released from its fixed 500px so it can go full-bleed. */
+  .about-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
 }

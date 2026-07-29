@@ -18,24 +18,26 @@ export default function ContactSection() {
 
           <a href="https://linkedin.com" className="linkedin-btn" target="_blank" rel="noreferrer">
             <img src="/linkedin.png" alt="LinkedIn" className="linkedin-icon" />
-            <span>Connect with me on LinkedIn!</span>
+            <span className="u-label u-truncate u-underline linkedin-label">
+              Connect with me on LinkedIn!
+            </span>
           </a>
         </div>
 
         <div className="contact-right">
           <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
             <div className="form-field">
-              <label className="form-label" htmlFor="name">Name</label>
+              <label className="u-label form-label" htmlFor="name">Name</label>
               <input id="name" type="text" className="form-input" placeholder="Your name" />
             </div>
 
             <div className="form-field">
-              <label className="form-label" htmlFor="email">Email</label>
+              <label className="u-label form-label" htmlFor="email">Email</label>
               <input id="email" type="email" className="form-input" placeholder="example@gmail.com" />
             </div>
 
             <div className="form-field">
-              <label className="form-label" htmlFor="message">What can I help you with?</label>
+              <label className="u-label form-label" htmlFor="message">What can I help you with?</label>
               <textarea
                 id="message"
                 className="form-textarea"

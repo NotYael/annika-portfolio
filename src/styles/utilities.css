@@ -1,0 +1,39 @@
+/* ═══════════════════════════════════════════════════════════════════
+   SHARED CLASSES
+
+   Small, composable pieces for patterns that recur across sections.
+   Loaded from index.css, so they land in the bundle BEFORE any
+   component stylesheet — a component class can always override one of
+   these at equal specificity.
+
+   Prefix is `u-` so it's obvious in JSX which classes are shared and
+   which belong to the component.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* The site's recurring label voice: uppercase, tracked, sans.
+   Nav links, filter labels, form labels, footer nav, metadata.
+
+   Weight is deliberately omitted — callers range from 300 to 700, so
+   each one declares its own. */
+.u-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--line-body);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* Figma exports these two together on most label nodes. They only bite
+   when a parent constrains the width, but they affect flex sizing, so
+   they're preserved rather than dropped. */
+.u-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Underline that sits on the font's own metrics rather than the
+   browser's guess — keeps it clear of descenders. */
+.u-underline {
+  text-decoration-line: underline;
+  text-underline-position: from-font;
+}

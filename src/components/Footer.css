@@ -1,6 +1,6 @@
 .footer {
   position: relative;
-  background-color: #FAF7F2;
+  background-color: var(--color-cream);
   background-image: url('/footer-bg.png');
   background-size: 120%;
   background-position: calc(50% + 100px) calc(50% + 20px);
@@ -11,34 +11,35 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 144px;
+  padding: var(--gutter);
 }
+
 
 /* ── Left Side ──────────────────────────────────────────────────── */
 
 .footer-left {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-sm);
 }
 
 .footer-title {
-  color: #000;
-  font-family: "Instrument Serif", serif;
-  font-size: 96px;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-hero);
   font-style: italic;
   font-weight: 400;
-  line-height: 130%;
+  line-height: var(--line-body);
 }
 
 .footer-desc {
-  color: #000;
-  font-family: "Public Sans", sans-serif;
-  font-size: 24px;
-  font-style: normal;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
   font-weight: 300;
-  line-height: 130%;
+  line-height: var(--line-body);
 }
+
 
 /* ── Right Nav ──────────────────────────────────────────────────── */
 
@@ -49,17 +50,41 @@
 }
 
 .footer-nav-link {
-  color: #000;
-  font-family: "Public Sans", sans-serif;
-  font-size: 16px;
-  font-style: normal;
+  color: var(--color-ink);
   font-weight: 600;
-  line-height: 130%;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  transition: opacity 0.2s;
+  transition: opacity var(--transition-fast);
 }
 
 .footer-nav-link:hover {
   opacity: 0.6;
+}
+
+
+/* ── Mobile ─────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  /* The artwork packs its boxes along the left and right edges and keeps
+     the stretch around x 600-1050 nearly clear. Sizing to the footer's
+     height and aiming at that gap puts the sparse middle behind the copy
+     instead of the dense edges. */
+  .footer {
+    background-size: auto 100%;
+    background-position: 58% center;
+    background-repeat: no-repeat;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xl);
+    padding: var(--space-2xl) var(--gutter-mobile);
+  }
+
+  .footer-title {
+    font-size: var(--text-section-mobile);
+  }
+
+  .footer-desc {
+    font-size: var(--text-base);
+  }
 }

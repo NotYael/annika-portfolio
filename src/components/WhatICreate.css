@@ -2,7 +2,7 @@
 
 .wic {
   display: flex;
-  min-height: 100svh;
+  min-height: var(--screen-h);
 }
 
 
@@ -10,38 +10,39 @@
 
 .wic-left {
   width: 50%;
-  background: #FAF7F2;
+  background: var(--color-cream);
   display: flex;
   align-items: center;
 }
 
+/* Right inset is tighter than the gutter so the two columns breathe
+   toward each other rather than against the page edge. */
 .wic-text {
-  padding: 144px 98px 144px 144px;
+  padding: var(--gutter) 98px var(--gutter) var(--gutter);
 }
 
 .wic-title {
-  color: #000;
-  font-family: "Instrument Serif", serif;
-  font-size: 80px;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-section);
   font-style: italic;
   font-weight: 400;
-  line-height: 130%;
-  margin-bottom: 16px;
+  line-height: var(--line-body);
+  margin-bottom: var(--space-sm);
 }
 
 .wic-desc {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-md);
 }
 
 .wic-desc p {
-  color: #000;
-  font-family: "Public Sans", sans-serif;
-  font-size: 24px;
-  font-style: normal;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
   font-weight: 300;
-  line-height: 130%;
+  line-height: var(--line-body);
 }
 
 
@@ -49,49 +50,97 @@
 
 .wic-right {
   width: 50%;
-  background: #fff;
+  background: var(--color-white);
   display: flex;
   align-items: center;
-  padding: 144px 144px 144px 48px;
+  padding: var(--gutter) var(--gutter) var(--gutter) var(--space-xl);
 }
 
 .wic-items {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--space-lg);
   width: 100%;
 }
 
 .wic-item {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-sm);
 }
 
 .wic-item-img {
-  width: 132px;
-  height: 132px;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
   object-fit: contain;
   flex-shrink: 0;
 }
 
+/* Same label voice as .u-label but set at the large size. */
 .wic-item-title {
-  color: #000;
-  font-family: "Public Sans", sans-serif;
-  font-size: 24px;
-  font-style: normal;
+  font-size: var(--text-lg);
   font-weight: 600;
-  line-height: 130%;
-  letter-spacing: 2.4px;
-  text-transform: uppercase;
+  letter-spacing: var(--tracking-lg);
+  color: var(--color-ink);
   margin-bottom: 6px;
 }
 
 .wic-item-desc {
-  color: #000;
-  font-family: "Public Sans", sans-serif;
-  font-size: 16px;
-  font-style: normal;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
   font-weight: 300;
-  line-height: 130%;
+  line-height: var(--line-body);
+}
+
+
+/* ── Mobile ─────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  /* Two columns become two stacked bands, each hugging its own content
+     rather than splitting the viewport. */
+  .wic {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .wic-left,
+  .wic-right {
+    width: 100%;
+  }
+
+  .wic-text {
+    padding: var(--space-xl) var(--gutter-mobile);
+  }
+
+  .wic-title {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+
+  .wic-desc p {
+    font-size: var(--text-base);
+  }
+
+  .wic-right {
+    padding: 56px var(--gutter-mobile) var(--space-2xl);
+  }
+
+  .wic-items {
+    gap: var(--space-md);
+  }
+
+  .wic-item-img {
+    width: var(--icon-md);
+    height: var(--icon-md);
+  }
+
+  .wic-item-title {
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-sm);
+  }
+
+  .wic-item-desc {
+    font-size: var(--text-sm);
+  }
 }

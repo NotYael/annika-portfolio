@@ -1,16 +1,35 @@
-# React + Vite
+# annika.dzgn
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio site for a graphic and product designer — a single-page site with a
+detail view for each project.
 
-Currently, two official plugins are available:
+Built with React 19, Vite 8 and React Router 7. No CSS framework and no backend.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Getting started
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Script | |
+|---|---|
+| `npm run dev` | start the dev server |
+| `npm run build` | production build into `dist/` |
+| `npm run preview` | serve the production build locally |
+| `npm run lint` | ESLint |
 
-## Expanding the ESLint configuration
+## Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+src/
+  styles/tokens.css     design tokens — type, colour, spacing, motion
+  styles/utilities.css  shared classes
+  data/                 site content (categories, nav links, projects)
+  components/           one section per component, each with its own CSS
+  pages/                project detail page
+public/                 images
+```
+
+Design decisions, conventions and the list of unfinished work are documented in
+[CLAUDE.md](CLAUDE.md).

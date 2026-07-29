@@ -3,7 +3,7 @@
 .projects {
   display: flex;
   align-items: flex-start;
-  background: #fff;
+  background: var(--color-white);
 }
 
 
@@ -11,21 +11,20 @@
 
 .projects-sidebar {
   flex-shrink: 0;
-  padding: 144px 36px 144px 144px;
+  padding: var(--gutter) 36px var(--gutter) var(--gutter);
   position: sticky;
   top: 0;
   align-self: flex-start;
-  max-height: 100svh;
+  max-height: var(--screen-h);
 }
 
 .projects-title {
-  color: #000;
-  font-family: "Instrument Serif", serif;
-  font-size: 80px;
-  font-style: normal;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-section);
   font-weight: 400;
-  line-height: 100%;
-  margin-bottom: 48px;
+  line-height: var(--line-tight);
+  margin-bottom: var(--space-xl);
 }
 
 .projects-title em {
@@ -33,21 +32,9 @@
 }
 
 .projects-filter-label {
-  overflow: hidden;
-  color: #000;
-  text-overflow: ellipsis;
-  font-family: "Public Sans", sans-serif;
-  font-size: 16px;
-  font-style: normal;
+  color: var(--color-ink);
   font-weight: 300;
-  line-height: 130%;
-  letter-spacing: 1.6px;
-  text-decoration-line: underline;
-  text-decoration-style: solid;
   text-decoration-skip-ink: none;
-  text-underline-offset: auto;
-  text-underline-position: from-font;
-  text-transform: uppercase;
   display: block;
   margin-bottom: 20px;
 }
@@ -58,18 +45,17 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-sm);
 }
 
 .projects-filter-btn {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-xs);
   background: none;
   border: none;
   padding: 0;
-  cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity var(--transition-fast);
 }
 
 .projects-filter-btn:hover {
@@ -77,23 +63,15 @@
 }
 
 .projects-filter-icon {
-  width: 44px;
-  height: 44px;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
   object-fit: contain;
   flex-shrink: 0;
 }
 
-.projects-filter-btn span {
-  overflow: hidden;
-  color: #000;
-  text-overflow: ellipsis;
-  font-family: "Public Sans", sans-serif;
-  font-size: 16px;
-  font-style: normal;
+.projects-filter-name {
+  color: var(--color-ink);
   font-weight: 600;
-  line-height: 130%;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
 }
 
 
@@ -102,8 +80,8 @@
 .projects-grid {
   flex: 1;
   display: flex;
-  gap: 24px;
-  padding: 64px 144px 64px 24px;
+  gap: var(--space-md);
+  padding: var(--space-2xl) var(--gutter) var(--space-2xl) var(--space-md);
   align-items: flex-start;
 }
 
@@ -111,13 +89,12 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-md);
 }
 
 .projects-card {
   display: flex;
   flex-direction: column;
-  text-decoration: none;
   color: inherit;
 }
 
@@ -135,14 +112,10 @@
   left: 0;
   right: 0;
   height: 50%;
-  background: linear-gradient(to bottom, transparent, #F4E2E5);
+  background: linear-gradient(to bottom, transparent, var(--color-blush));
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
-}
-
-.projects-card:hover .projects-card-image-wrapper::after {
-  opacity: 1;
 }
 
 .projects-card-img {
@@ -153,37 +126,118 @@
 }
 
 .projects-card-info {
-  background: #F4E2E5;
-  padding: 0 24px;
+  background: var(--color-blush);
+  padding: 0 var(--space-md);
   display: flex;
   flex-direction: column;
   gap: 10px;
   max-height: 0;
   overflow: hidden;
-  transition: max-height 0.4s ease, padding 0.4s ease;
-}
-
-.projects-card:hover .projects-card-info {
-  max-height: 300px;
-  padding: 24px;
+  transition: max-height var(--transition-slow) ease, padding var(--transition-slow) ease;
 }
 
 .projects-card-title {
-  color: #000;
-  font-family: "Public Sans", sans-serif;
-  font-size: 24px;
-  font-style: normal;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
   font-weight: 700;
-  line-height: 130%;
-  margin: 0;
+  line-height: var(--line-body);
 }
 
 .projects-card-desc {
-  color: #000;
-  font-family: "Public Sans", sans-serif;
-  font-size: 16px;
-  font-style: normal;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
   font-weight: 300;
-  line-height: 130%;
-  margin: 0;
+  line-height: var(--line-body);
+}
+
+
+/* ── Card reveal ──────────────────────────────────────────────────
+   Two triggers, same result: :hover on pointer devices, and the
+   .is-open class that ProjectsSection sets on the first tap for touch.
+   The hover half is scoped to (hover: hover) so a tap doesn't leave a
+   sticky :hover behind — which is exactly why the two can't be merged
+   into one selector list. Keep the pairs in sync. */
+
+@media (hover: hover) {
+  .projects-card:hover .projects-card-image-wrapper::after {
+    opacity: 1;
+  }
+
+  .projects-card:hover .projects-card-info {
+    max-height: 300px;
+    padding: var(--space-md);
+  }
+}
+
+.projects-card.is-open .projects-card-image-wrapper::after {
+  opacity: 1;
+}
+
+.projects-card.is-open .projects-card-info {
+  max-height: 300px;
+  padding: var(--space-md);
+}
+
+
+/* ── Mobile ─────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .projects {
+    flex-direction: column;
+  }
+
+  /* Heading rides above the grid instead of sticking beside it. */
+  .projects-sidebar {
+    position: static;
+    max-height: none;
+    padding: var(--space-xl) var(--gutter-mobile) var(--space-lg);
+  }
+
+  .projects-title {
+    font-size: var(--text-section-mobile);
+    margin-bottom: 0;
+  }
+
+  .projects-title br {
+    display: none;
+  }
+
+  .projects-filter-group {
+    display: none;
+  }
+
+  .projects-grid {
+    gap: var(--space-sm);
+    padding: 0 var(--gutter-mobile) var(--space-2xl);
+  }
+
+  .projects-col {
+    gap: var(--space-sm);
+  }
+
+  /* Suppress the long-press callout so holding reveals the card, and
+     drop the double-tap delay so taps register straight away. */
+  .projects-card {
+    -webkit-touch-callout: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  .projects-card.is-open .projects-card-info {
+    padding: var(--space-sm);
+  }
+
+  .projects-card-info {
+    gap: 6px;
+  }
+
+  .projects-card-title {
+    font-size: var(--text-base);
+  }
+
+  .projects-card-desc {
+    font-size: var(--text-sm);
+  }
 }

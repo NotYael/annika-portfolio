@@ -1,8 +1,8 @@
 .pp-wrapper {
-  min-height: 100svh;
+  min-height: var(--screen-h);
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--color-white);
 }
 
 
@@ -11,7 +11,7 @@
 .pp-hero {
   display: flex;
   flex: 1;
-  min-height: 100svh;
+  min-height: var(--screen-h);
 }
 
 
@@ -21,19 +21,7 @@
   width: 50%;
   position: relative;
   overflow: hidden;
-  background: #d0cdc8;
-}
-
-.pp-logo {
-  position: absolute;
-  top: 32px;
-  left: 40px;
-  z-index: 1;
-  font-family: "Instrument Serif", serif;
-  font-size: 20px;
-  font-style: italic;
-  font-weight: 400;
-  color: #000;
+  background: var(--color-stone);
 }
 
 .pp-image {
@@ -56,56 +44,37 @@
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
-  gap: 24px;
-  padding-right: 144px;
+  gap: var(--space-md);
+  padding-right: var(--gutter);
 }
 
 .pp-nav-left {
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: 24px 16px;
-  background: #A0214F;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-sm);
+  background: var(--color-crimson);
 }
 
 .pp-nav-projects {
-  color: #FBC146;
-  font-family: "Public Sans", sans-serif;
-  font-size: 16px;
-  font-style: normal;
+  color: var(--color-yellow);
   font-weight: 700;
-  line-height: 130%;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .pp-nav-name {
-  color: #FBC146;
-  font-family: "Public Sans", sans-serif;
-  font-size: 16px;
-  font-style: normal;
+  color: var(--color-yellow);
   font-weight: 400;
-  line-height: 130%;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
   background: none;
   border: none;
   outline: none;
 }
 
 .pp-nav-back {
-  padding: 24px 16px;
-  background: #FBC146;
-  color: #7A0F75;
-  font-family: "Public Sans", sans-serif;
-  font-size: 16px;
-  font-style: normal;
+  padding: var(--space-md) var(--space-sm);
+  background: var(--color-yellow);
+  color: var(--color-purple);
   font-weight: 700;
-  line-height: 130%;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  text-decoration: none;
   white-space: nowrap;
   display: flex;
   align-items: center;
@@ -113,41 +82,39 @@
 
 .pp-content {
   flex: 1;
-  padding: 64px 80px;
+  padding: var(--space-2xl) var(--space-3xl);
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--space-lg);
 }
 
 .pp-title-row {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--space-md);
 }
 
 .pp-title {
-  font-family: "Instrument Serif", serif;
-  font-size: 80px;
+  font-family: var(--font-serif);
+  font-size: var(--text-section);
   font-style: italic;
   font-weight: 400;
-  line-height: 100%;
-  color: #000;
-  margin: 0;
+  line-height: var(--line-tight);
+  color: var(--color-ink);
 }
 
 .pp-arrow-btn {
   width: 72px;
   height: 72px;
-  background: #FAF7F2;
+  background: var(--color-cream);
   border: none;
-  font-size: 24px;
-  cursor: pointer;
+  font-size: var(--text-lg);
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.2s;
+  transition: opacity var(--transition-fast);
 }
 
 .pp-arrow-btn:hover {
@@ -157,28 +124,27 @@
 .pp-categories {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2xs);
 }
 
 .pp-category-icon {
-  width: 44px;
-  height: 44px;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
   object-fit: contain;
 }
 
 .pp-divider {
   border: none;
-  border-top: 1px dashed #ccc;
+  border-top: 1px dashed var(--color-rule);
   margin: 0;
 }
 
 .pp-description {
-  color: #000;
-  font-family: "Public Sans", sans-serif;
-  font-size: 24px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
   font-weight: 300;
-  line-height: 130%;
-  margin: 0;
+  line-height: var(--line-body);
 }
 
 
@@ -186,14 +152,14 @@
 
 .pp-meta {
   display: flex;
-  gap: 48px;
+  gap: var(--space-xl);
   margin-top: auto;
 }
 
 .pp-meta-col {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--space-md);
 }
 
 .pp-meta-item {
@@ -202,22 +168,24 @@
   gap: 4px;
 }
 
+/* Deliberately not .u-label: this one sets no line-height, and adopting
+   the utility's 130% would shift the metadata block. */
 .pp-meta-label {
-  font-family: "Public Sans", sans-serif;
-  font-size: 13px;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
   font-weight: 300;
-  letter-spacing: 1.3px;
+  letter-spacing: var(--tracking-xs);
   text-transform: uppercase;
   text-decoration: underline;
-  color: #000;
+  color: var(--color-ink);
 }
 
 .pp-meta-value {
-  font-family: "Public Sans", sans-serif;
-  font-size: 20px;
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
   font-weight: 300;
-  line-height: 130%;
-  color: #000;
+  line-height: var(--line-body);
+  color: var(--color-ink);
   display: flex;
   flex-direction: column;
 }
@@ -228,6 +196,6 @@
 .pp-scroll-hint {
   display: flex;
   justify-content: flex-end;
-  font-size: 24px;
-  color: #000;
+  font-size: var(--text-lg);
+  color: var(--color-ink);
 }

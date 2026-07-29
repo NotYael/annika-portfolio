@@ -37,7 +37,7 @@ export default function WhatICreate() {
             <div key={cat.title} className="wic-item">
               <img src={cat.img} alt={cat.title} className="wic-item-img" />
               <div className="wic-item-text">
-                <h3 className="wic-item-title">{cat.title}</h3>
+                <h3 className="u-label wic-item-title">{cat.title}</h3>
                 <p className="wic-item-desc">{cat.desc}</p>
               </div>
             </div>

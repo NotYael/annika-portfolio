@@ -1,13 +1,5 @@
+import { categories } from '../data/categories'
 import './IntroSection.css'
-
-const categories = [
-  { name: 'layout', img: '/layout.png' },
-  { name: 'graphics', img: '/graphics.png' },
-  { name: 'systems', img: '/systems.png' },
-  { name: 'product design', img: '/product design.png' },
-  { name: 'branding', img: '/branding.png' },
-  { name: 'campaign', img: '/campaign.png' },
-]
 
 export default function IntroSection() {
   return (
@@ -31,8 +23,8 @@ export default function IntroSection() {
 
           <div className="category-buttons">
             {categories.map((cat) => (
-              <button key={cat.name} className="category-btn" aria-label={cat.name}>
-                <img src={cat.img} alt={cat.name} />
+              <button key={cat.id} className="category-btn" aria-label={cat.label}>
+                <img src={cat.img} alt={cat.label} />
               </button>
             ))}
           </div>

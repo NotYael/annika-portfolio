@@ -1,6 +1,5 @@
+import { navLinks } from '../data/navLinks'
 import './Footer.css'
-
-const navLinks = ['Projects', 'About Me', "Let's Talk", 'View My Resume']
 
 export default function Footer() {
   return (
@@ -12,8 +11,8 @@ export default function Footer() {
         </div>
 
         <nav className="footer-nav">
-          {navLinks.map((link) => (
-            <a key={link} href="#" className="footer-nav-link">{link}</a>
+          {navLinks.map(({ id, label }) => (
+            <a key={id} href="#" className="u-label footer-nav-link">{label}</a>
           ))}
         </nav>
       </div>

@@ -1,44 +1,66 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { categories } from '../data/categories'
+import { projects } from '../data/projects'
+import {
+  MOBILE_QUERY,
+  HOVER_QUERY,
+  COLUMNS_MOBILE,
+  COLUMNS_DESKTOP,
+} from '../constants'
 import './ProjectsSection.css'
 
-const filters = [
-  { name: 'Layout',         img: '/layout.png' },
-  { name: 'Graphics',       img: '/graphics.png' },
-  { name: 'Design Systems', img: '/systems.png' },
-  { name: 'Product Design', img: '/product design.png' },
-  { name: 'Branding',       img: '/branding.png' },
-  { name: 'Campaign',       img: '/campaign.png' },
-]
+function useColumnCount() {
+  const [count, setCount] = useState(
+    () => (window.matchMedia(MOBILE_QUERY).matches ? COLUMNS_MOBILE : COLUMNS_DESKTOP)
+  )
 
-const projects = Array.from({ length: 12 }, (_, i) => ({
-  id: i,
-  img: '/sample-project.png',
-  title: 'PINO Portal',
-  desc: 'In everything I do, I hope to create experiences that feel thoughtful, human, and quietly memorable.',
-}))
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY)
+    const onChange = (e) => setCount(e.matches ? COLUMNS_MOBILE : COLUMNS_DESKTOP)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  return count
+}
 
 export default function ProjectsSection() {
   const [active, setActive] = useState(null)
+  const [openId, setOpenId] = useState(null)
+  const columns = useColumnCount()
+
+  /* Touch has no hover, so the first tap stands in for it and reveals the
+     card; tapping the revealed card follows the link. Relying on `click`
+     means the browser decides what counts as a tap — a scroll never fires
+     one. Pointer devices keep :hover and navigate on the first click. */
+  const handleCardClick = (e, id) => {
+    if (window.matchMedia(HOVER_QUERY).matches) return
+    if (openId === id) return
+    e.preventDefault()
+    setOpenId(id)
+  }
 
   return (
     <section className="projects">
       <div className="projects-sidebar">
         <h2 className="projects-title">
-          Featured<br /><em>Projects</em>
+          Featured{' '}<br /><em>Projects</em>
         </h2>
 
         <div className="projects-filter-group">
-          <span className="projects-filter-label">Filter By</span>
+          <span className="u-label u-truncate u-underline projects-filter-label">
+            Filter By
+          </span>
           <ul className="projects-filter-list">
-            {filters.map((f) => (
-              <li key={f.name}>
+            {categories.map((cat) => (
+              <li key={cat.id}>
                 <button
-                  className={`projects-filter-btn${active === f.name ? ' active' : ''}`}
-                  onClick={() => setActive(active === f.name ? null : f.name)}
+                  className={`projects-filter-btn${active === cat.id ? ' active' : ''}`}
+                  onClick={() => setActive(active === cat.id ? null : cat.id)}
                 >
-                  <img src={f.img} alt="" className="projects-filter-icon" />
-                  <span>{f.name}</span>
+                  <img src={cat.img} alt="" className="projects-filter-icon" />
+                  <span className="u-label u-truncate projects-filter-name">{cat.label}</span>
                 </button>
               </li>
             ))}
@@ -47,14 +69,24 @@ export default function ProjectsSection() {
       </div>
 
       <div className="projects-grid">
-        {[0, 1, 2].map((colIndex) => (
+        {Array.from({ length: columns }, (_, colIndex) => (
           <div key={colIndex} className="projects-col">
             {projects
-              .filter((_, i) => i % 3 === colIndex)
+              .filter((_, i) => i % columns === colIndex)
               .map((p) => (
-                <Link key={p.id} to={`/project/${p.id}`} className="projects-card">
+                <Link
+                  key={p.id}
+                  to={`/project/${p.id}`}
+                  className={`projects-card${openId === p.id ? ' is-open' : ''}`}
+                  onClick={(e) => handleCardClick(e, p.id)}
+                >
                   <div className="projects-card-image-wrapper">
-                    <img src={p.img} alt="project" className="projects-card-img" />
+                    <img
+                      src={p.img}
+                      alt="project"
+                      className="projects-card-img"
+                      draggable={false}
+                    />
                   </div>
                   <div className="projects-card-info">
                     <h3 className="projects-card-title">{p.title}</h3>
