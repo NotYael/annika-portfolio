@@ -60,6 +60,7 @@
     top: 0;
     left: 0;
     right: 0;
+    flex-wrap: wrap;
     padding: var(--space-md) var(--gutter-mobile);
   }
 
@@ -70,5 +71,26 @@
   .nav-menu-toggle {
     display: block;
     line-height: 0;
+  }
+
+  /* Open menu: the same four colour blocks, stacked full width on the
+     row below the logo. The nav is absolute over the intro artwork, so
+     the drawer lies on top of it — which is why the blocks keep their
+     solid backgrounds rather than going transparent. */
+  .nav.is-open .nav-links {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+    margin-top: var(--space-md);
+  }
+
+  /* The hover treatment is drawn for blocks sitting side by side on one
+     baseline — in a column it just makes a row jump. Off in the drawer,
+     both states written out so neither can win by specificity. */
+  .nav.is-open .nav-link,
+  .nav.is-open .nav-link:hover {
+    padding: var(--space-sm) var(--space-md);
+    margin-bottom: 0;
   }
 }

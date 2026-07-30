@@ -2,7 +2,7 @@ import './ContactSection.css'
 
 export default function ContactSection() {
   return (
-    <section className="contact">
+    <section className="contact" id="talk">
       <img src="/icon-strip.png" className="contact-icon-strip" alt="" aria-hidden="true" />
 
       <div className="contact-inner">

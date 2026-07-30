@@ -14,6 +14,19 @@
   box-sizing: border-box;
 }
 
+/* Every nav link is an in-page anchor, and the intro sits behind the
+   rest of the page rather than above it — a hard jump gives no sense of
+   having travelled past it. */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
   background: var(--color-white);
@@ -21,9 +34,23 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* The page never scrolls sideways. Several blocks are drawn at a fixed
+   size for a wide desktop — a 128px nowrap headline, a four-block nav
+   row, a 500px photo — and between 769px and full width one of them can
+   still ask for more room than there is. This is the backstop for that.
+   The individual offenders are fixed where they live; this only stops a
+   new one from reaching the scrollbar.
+
+   `clip`, NEVER `hidden`. `hidden` would make #root a scroll container,
+   and every sticky effect on this site — the intro, the projects
+   sidebar, the project page's card stack — resolves against the nearest
+   scroll container. They'd all silently stop sticking. `clip` doesn't
+   create one, and it's the only overflow value that pairs with
+   `overflow-y: visible` instead of forcing it to `auto`. */
 #root {
   width: 100%;
   min-height: var(--screen-h);
+  overflow-x: clip;
 }
 
 h1, h2, h3, p {

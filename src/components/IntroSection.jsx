@@ -21,11 +21,20 @@ export default function IntroSection() {
             Something to grab the user's attention long enough to scroll.
           </p>
 
+          {/* Jumps to the work, but doesn't preselect the matching
+              filter: the filter lives in the projects sidebar, which is
+              hidden below 768px, so a tap here would leave mobile with a
+              filtered grid and nothing to clear it with. */}
           <div className="category-buttons">
             {categories.map((cat) => (
-              <button key={cat.id} className="category-btn" aria-label={cat.label}>
-                <img src={cat.img} alt={cat.label} />
-              </button>
+              <a
+                key={cat.id}
+                href="#projects"
+                className="category-btn"
+                aria-label={`See ${cat.label} work`}
+              >
+                <img src={cat.img} alt="" />
+              </a>
             ))}
           </div>
         </div>

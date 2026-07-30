@@ -8,8 +8,13 @@
 
 /* ── Left Side ──────────────────────────────────────────────────── */
 
+/* min-width, or the halves refuse to go below what their contents ask
+   for — a 132px thumbnail and an 80px heading beside 242px of padding
+   come to about 900px between them, and the row would rather widen the
+   page than give any of it up. Same on .wic-right. */
 .wic-left {
   width: 50%;
+  min-width: 0;
   background: var(--color-cream);
   display: flex;
   align-items: center;
@@ -50,6 +55,7 @@
 
 .wic-right {
   width: 50%;
+  min-width: 0;
   background: var(--color-white);
   display: flex;
   align-items: center;

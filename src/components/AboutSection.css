@@ -62,14 +62,18 @@
 
 /* ── Right Side ─────────────────────────────────────────────────── */
 
+/* 500px is the intended size, not a floor. It used to be `flex-shrink: 0`,
+   which made the row demand 500px + whatever the 80px title needs beside
+   it — around 980px all told, so the section pushed the page wider than
+   the viewport on anything narrower. It gives ground now instead. */
 .about-right {
   width: 500px;
-  flex-shrink: 0;
+  min-width: 0;
   background: var(--color-cream);
 }
 
 .about-photo {
-  width: 500px;
+  width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;

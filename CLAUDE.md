@@ -120,6 +120,22 @@ standalone for exactly this reason (there's a comment there saying so).
 `cursor: pointer` on `button`, and `text-decoration: none` on `a`. Repeating any
 of these in a component file is dead weight.
 
+**The page never scrolls sideways, and `#root` uses `overflow-x: clip` to
+guarantee it — never `hidden`.** `hidden` makes `#root` a scroll container, and
+every sticky effect here resolves against the nearest scroll container: the
+intro, the projects sidebar, the project page's card stack would all quietly
+stop sticking. `clip` doesn't create one, and it's the only overflow value that
+pairs with `overflow-y: visible` rather than forcing it to `auto`.
+
+It's a backstop, not the fix. Between 769px and full width, several blocks are
+still drawn at a size chosen for a wide desktop, and the ones that used to push
+the page wider were each given room to shrink (`min-width: 0` on the 50/50
+halves in `.wic` and `.contact`, `.pp-right`; `.about-right` no longer
+`flex-shrink: 0`). A percentage width in a flex row with a `gap` needs the gap
+subtracting too — see `.contact-left`. If something starts getting clipped at
+the right edge, that's a section asking for more room than the viewport has, not
+a bug in the clip.
+
 **Don't write initial values.** `font-style: normal`, `border-radius: 0`,
 `text-decoration-style: solid` and friends do nothing. These come from Figma
 exports — strip them when you touch a rule.
@@ -144,6 +160,45 @@ A blanket token override would flatten those decisions.
 - The projects sidebar is sticky beside a multi-column grid; the grid is built
   as N independent columns filled round-robin, not a CSS grid, so cards can
   expand without disturbing their neighbours.
+- The project page pins its left half (`.pp-left`, sticky + `align-self`) and,
+  in the right half, a sticky `.pp-header` — crumb rail, title, tiles. Under it
+  five cards deal onto a pile: details, overview, process, outcome,
+  reflections. Each needs an opaque background and a min-height filling the
+  space below the header, or it gets overtaken before it arrives. Cards paint
+  in DOM order so they need no z-index, but the header precedes them and does.
+
+  **The cards stop at the header's bottom edge, never over the title**, so
+  their sticky offset must be the header's exact height — which CSS can't know,
+  since it depends on how many lines the title wraps to and on whether the
+  crumb rail is showing. `ProjectPage.jsx` measures it with a `ResizeObserver`
+  and hands it back as `--pp-header-h`, alongside `--pp-tiles-h`, the distance
+  from the header's top down to the underside of the category tiles.
+
+  The stacking order is image (2) > header (1) > cards (auto), and it earns
+  its keep at the end of the scroll. Sticky clamps a box to its containing
+  block, so the last card — whose bottom edge *is* the bottom of the column —
+  can't hold its pinned position once the end of the hero appears; it gets
+  dragged up, across the header and into the image. Every other card is held
+  down by the one after it, and the last has nothing after it. Spacing can't
+  fix that (a runway below it just overflows the hero past the footer and
+  leaves white space at the foot of the page — don't). The layering makes it
+  slide away *under* the pinned furniture instead, which is what it should
+  look like anyway.
+
+  Two more values, `--pp-peek` and `--pp-image-h`, live on `.pp-hero`. Peek is
+  how far down the pinned furniture sits: `0px` on desktop, a strip of image on
+  mobile, where the image sticks at a *negative* offset to leave that strip
+  showing. Every sticky offset is written against peek, which is why the mobile
+  block re-tunes almost nothing.
+
+  `--pp-image-h` is mobile-only and **derived, not chosen**: the screen less
+  `--pp-tiles-h` less 24px. That's the rule that keeps the title and tiles above
+  the fold on load whatever the screen height — a fixed percentage fits the
+  phone it was picked on and buries the tiles on any shorter one. If you find
+  yourself typing an `svh` figure here, that's the bug coming back.
+
+  All of these are layout mechanics, not design values — that's why they aren't
+  in `tokens.css`.
 
 **Hover has a touch counterpart.** Project cards reveal on `:hover` behind an
 `@media (hover: hover)` guard, *and* on an `.is-open` class that
@@ -170,18 +225,23 @@ URL renders instead of crashing.
 
 Real unfinished work, not cleanup targets:
 
-1. **The project filter doesn't filter.** `ProjectsSection` tracks `active` and
-   toggles an `active` class, but nothing reads it — there's no
-   `.projects-filter-btn.active` rule and the grid ignores it. Wiring it up
-   means filtering `projects` by `categoryIds` and styling the selected state.
-2. **The mobile menu button does nothing.** `.nav-menu-toggle` renders and is
-   labelled, but has no handler and there's no drawer.
-3. **Footer nav links point at `#`.** The real anchors exist in
-   `src/data/navLinks.js` as `id`; the target sections don't all have matching
-   `id` attributes yet.
+1. **"View My Resume" goes nowhere.** It's the one nav link that isn't a
+   section, and there's no resume in `/public`. Nav and footer both render
+   `#resume`, which matches no element; the same link appears in
+   `AboutSection` as `href="#"`. All three want one real destination.
+2. **The filter is desktop-only.** It works, but `.projects-filter-group` is
+   `display: none` under 768px, so mobile can't reach it. That's also why the
+   intro's category icons only jump to the section instead of preselecting the
+   matching filter — on mobile that would strand you with a filtered grid and
+   no control to clear it.
+3. **Filtering by anything but Layout or Graphics shows the empty state**,
+   because all twelve placeholder projects carry the same two `categoryIds`.
+   The wiring is right; the data isn't real yet.
 4. **Copy is placeholder** in the intro and footer ("Two short sentences…").
-5. **`ProjectPage` has no mobile styles.** It's a hard 50/50 split at every
-   width. Every other section has a mobile block; this one doesn't.
+5. **`ProjectPage` drops its nav on mobile.** The design has no room for the
+   crumb rail, so `.pp-nav` is hidden under 768px — which leaves the browser
+   back button as the only way out of a project. Needs a mobile-shaped
+   replacement.
 
 ---
 

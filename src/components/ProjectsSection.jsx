@@ -30,6 +30,12 @@ export default function ProjectsSection() {
   const [openId, setOpenId] = useState(null)
   const columns = useColumnCount()
 
+  /* null means "no filter" rather than "nothing matched", so the two
+     cases stay distinguishable — the empty state below depends on it. */
+  const visible = active
+    ? projects.filter((p) => p.categoryIds.includes(active))
+    : projects
+
   /* Touch has no hover, so the first tap stands in for it and reveals the
      card; tapping the revealed card follows the link. Relying on `click`
      means the browser decides what counts as a tap — a scroll never fires
@@ -42,7 +48,7 @@ export default function ProjectsSection() {
   }
 
   return (
-    <section className="projects">
+    <section className="projects" id="projects">
       <div className="projects-sidebar">
         <h2 className="projects-title">
           Featured{' '}<br /><em>Projects</em>
@@ -57,10 +63,17 @@ export default function ProjectsSection() {
               <li key={cat.id}>
                 <button
                   className={`projects-filter-btn${active === cat.id ? ' active' : ''}`}
+                  aria-pressed={active === cat.id}
                   onClick={() => setActive(active === cat.id ? null : cat.id)}
                 >
                   <img src={cat.img} alt="" className="projects-filter-icon" />
-                  <span className="u-label u-truncate projects-filter-name">{cat.label}</span>
+                  <span
+                    className={`u-label u-truncate projects-filter-name${
+                      active === cat.id ? ' u-underline' : ''
+                    }`}
+                  >
+                    {cat.label}
+                  </span>
                 </button>
               </li>
             ))}
@@ -69,9 +82,13 @@ export default function ProjectsSection() {
       </div>
 
       <div className="projects-grid">
+        {visible.length === 0 && (
+          <p className="projects-empty">Nothing in this category yet.</p>
+        )}
+
         {Array.from({ length: columns }, (_, colIndex) => (
           <div key={colIndex} className="projects-col">
-            {projects
+            {visible
               .filter((_, i) => i % columns === colIndex)
               .map((p) => (
                 <Link

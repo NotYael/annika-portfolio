@@ -2,7 +2,7 @@ import './AboutSection.css'
 
 export default function AboutSection() {
   return (
-    <section className="about">
+    <section className="about" id="about">
       <div className="about-left">
         <div className="about-header">
           <h2 className="about-title">Who's behind the work?</h2>

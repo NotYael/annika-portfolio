@@ -8,18 +8,33 @@
 
 /* ── Hero (50/50 split) ─────────────────────────────────────────── */
 
+/* --pp-peek is how far down the screen the pinned furniture sits. It's
+   zero on desktop (the header pins to the very top) and a strip of the
+   image on mobile, which is the only difference between the two layouts'
+   sticky maths — so every offset below is written against it once. */
 .pp-hero {
+  --pp-peek: 0px;
   display: flex;
   flex: 1;
   min-height: var(--screen-h);
 }
 
 
-/* ── Left: Image ────────────────────────────────────────────────── */
+/* ── Left: Image ──────────────────────────────────────────────────
+   Pinned for the whole scroll: the right column is five viewport-tall
+   cards, so the image sticks at the top until the hero runs out.
+   `align-self` is what stops the flex row stretching it to the full
+   column height, which would leave nothing for sticky to do.
+
+   Top of the stacking order — see the note on .pp-header. */
 
 .pp-left {
   width: 50%;
-  position: relative;
+  align-self: flex-start;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: var(--screen-h);
   overflow: hidden;
   background: var(--color-stone);
 }
@@ -34,16 +49,159 @@
 
 /* ── Right: Content ─────────────────────────────────────────────── */
 
+/* min-width, because the crumb rail below is two nowrap blocks plus a
+   144px inset — about 700px that can't compress. Without this the column
+   refuses to go under that, and a 50/50 row whose half won't shrink
+   drags the whole page wider than the screen. */
 .pp-right {
   width: 50%;
-  display: flex;
-  flex-direction: column;
+  min-width: 0;
 }
 
+
+/* ── Pinned header ────────────────────────────────────────────────
+   The crumb rail, title and category tiles stay put for the whole
+   scroll; the cards stack against the underside of the dashed rule that
+   closes it, never over the title. Its height is measured in
+   ProjectPage.jsx and handed back as --pp-header-h, because that's the
+   offset the cards stop at.
+
+   THE STACKING ORDER IS image (2) > header (1) > cards (auto), and all
+   three need it. Everything here precedes the cards in the DOM, so on
+   paint order alone the cards would cover it.
+
+   It matters most at the very end of the scroll. Sticky clamps a box to
+   its containing block, so the last card — whose bottom edge IS the
+   bottom of the column — can't hold its pinned position once the end of
+   the hero appears: it gets dragged upward, across the header and into
+   the image. Every other card is held down by the one after it; the
+   last has nothing after it, and no amount of spacing fixes that. What
+   the layering does is make it slide away *underneath* the pinned
+   furniture, which is what it looks like it should do anyway. Opaque
+   backgrounds all round are what sell it. */
+
+.pp-header {
+  position: sticky;
+  top: var(--pp-peek);
+  z-index: 1;
+  background: var(--color-white);
+}
+
+.pp-header-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-2xl) var(--space-3xl) 0;
+}
+
+
+/* ── The card stack ───────────────────────────────────────────────
+   Details, overview, process, outcome, reflections. Every card sticks
+   just below the header and the next one scrolls up over it, so they
+   deal like cards onto a pile.
+
+   Two things make it work and neither can be dropped: an opaque
+   background (a card has to hide the one beneath it) and a min-height
+   that fills the space under the header (a shorter card would be
+   overtaken before it ever got there). Paint order is DOM order —
+   later siblings cover earlier ones — so no z-index is needed. */
+
+.pp-card {
+  position: sticky;
+  top: calc(var(--pp-peek) + var(--pp-header-h));
+  min-height: calc(var(--screen-h) - var(--pp-peek) - var(--pp-header-h));
+  background: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 0 var(--space-3xl) var(--space-2xl);
+}
+
+/* The header already carries the rule this card would otherwise lead
+   with, so it opens straight onto .pp-content, which is padded itself. */
+.pp-card-details {
+  gap: 0;
+  padding: 0;
+}
+
+/* Sits flush with the card's top edge — it reads as the card's leading
+   edge as the card slides up over the previous one. The margin buys the
+   label a little more air than the card's own gap gives it. */
+.pp-card-rule {
+  border: none;
+  border-top: 1px solid var(--color-rule);
+  margin: 0 0 var(--space-2xs);
+}
+
+/* Compose with `u-underline u-truncate` — those carry the underline and
+   the ellipsis. 12px is below the type scale's smallest step and used
+   only here, so it stays literal. */
+.pp-card-label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: var(--line-body);
+  text-transform: uppercase;
+  text-decoration-skip-ink: none;
+  color: var(--color-ink);
+}
+
+.pp-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.pp-card-text {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: 300;
+  line-height: var(--line-body);
+  color: var(--color-ink);
+}
+
+
+/* ── Overview card ──────────────────────────────────────────────── */
+
+.pp-overview {
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.pp-overview .pp-card-body {
+  flex: 1;
+}
+
+/* Deliberately dropped down the column so it starts level with the tail
+   of the overview copy rather than its top. 200px is eyeballed from the
+   design — a one-off, not a scale value. */
+.pp-goals {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: 200px;
+}
+
+.pp-goals-list {
+  margin: 0;
+  padding-left: var(--space-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: 300;
+  line-height: var(--line-body);
+  color: var(--color-ink);
+}
+
+
+/* Wraps rather than overflowing: both blocks are nowrap, so when the
+   column is too narrow for them side by side the only alternatives are
+   stacking them or pushing the page sideways. */
 .pp-nav {
   display: flex;
   align-items: flex-start;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: var(--space-md);
   padding-right: var(--gutter);
 }
@@ -80,9 +238,11 @@
   align-items: center;
 }
 
+/* Opens under the header's rule, so the top inset is a gap rather than
+   the full page inset the sides get. */
 .pp-content {
   flex: 1;
-  padding: var(--space-2xl) var(--space-3xl);
+  padding: var(--space-lg) var(--space-3xl) var(--space-2xl);
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
@@ -104,11 +264,13 @@
   color: var(--color-ink);
 }
 
+/* An <a> since it goes somewhere — hence the explicit colour, which a
+   <button> used to inherit for free. */
 .pp-arrow-btn {
   width: 72px;
   height: 72px;
   background: var(--color-cream);
-  border: none;
+  color: var(--color-ink);
   font-size: var(--text-lg);
   flex-shrink: 0;
   display: flex;
@@ -198,4 +360,107 @@
   justify-content: flex-end;
   font-size: var(--text-lg);
   color: var(--color-ink);
+}
+
+
+/* ── Mobile ───────────────────────────────────────────────────────
+   The 50/50 split becomes a stack: image on top, cards beneath it.
+
+   Two numbers drive the whole thing — how tall the image is, and how
+   much of it is still showing once everything has come to rest. They're
+   mechanics rather than design values, and they only mean anything to
+   this layout, so they sit on the hero instead of in tokens.css.
+
+   The image is what's left of the screen once the title and tiles have
+   taken their room, plus 24px so they never sit flush to the bottom
+   edge. Deriving it rather than picking a percentage is the whole point:
+   a fixed height looks right on the phone it was chosen for and pushes
+   the tiles under the fold on any shorter one.
+
+   It then sticks at `peek - height`: a negative offset, so its top
+   scrolls off and exactly `peek` of it is left on screen. Raising
+   --pp-peek off zero is all it takes to move the header down to that
+   line; the cards already sit themselves below the header, so they
+   follow without a rule of their own. */
+
+@media (max-width: 768px) {
+  .pp-hero {
+    --pp-image-h: calc(var(--screen-h) - var(--pp-tiles-h) - var(--space-md));
+    --pp-peek: 18svh;
+    flex-direction: column;
+  }
+
+  .pp-left {
+    width: 100%;
+    height: var(--pp-image-h);
+    flex-shrink: 0;
+    top: calc(var(--pp-peek) - var(--pp-image-h));
+  }
+
+  .pp-right {
+    width: 100%;
+  }
+
+  .pp-card {
+    padding: 0 var(--gutter-mobile) var(--space-2xl);
+  }
+
+  /* The design drops the crumb rail and the arrow at this width, and the
+     scroll hint has nowhere to sit once the meta block moves up. */
+  .pp-nav,
+  .pp-arrow-btn,
+  .pp-scroll-hint {
+    display: none;
+  }
+
+  /* Inset by the gutter on three sides — the rule closes the block, so
+     there's no bottom padding to match. */
+  .pp-header-inner {
+    gap: var(--space-md);
+    padding: var(--gutter-mobile) var(--gutter-mobile) 0;
+  }
+
+  .pp-content {
+    padding: var(--space-lg) var(--gutter-mobile);
+  }
+
+  /* Stays at 80px — this is the one heading that doesn't collapse to
+     --text-section-mobile — but opens up to the body leading. */
+  .pp-title {
+    line-height: var(--line-body);
+  }
+
+  .pp-description {
+    font-size: var(--text-base);
+  }
+
+  /* Follows the copy rather than being pushed to the foot of the card.
+     The card is a viewport tall here, so `margin-top: auto` would strand
+     the block a long way below the paragraph it belongs to. */
+  .pp-meta {
+    margin-top: var(--space-lg);
+  }
+
+  .pp-meta-col {
+    flex: 1;
+  }
+
+  .pp-meta-value {
+    font-size: var(--text-base);
+  }
+
+  .pp-card-text,
+  .pp-goals-list {
+    font-size: var(--text-base);
+  }
+
+  .pp-overview {
+    gap: var(--space-md);
+  }
+
+  /* The desktop drop lands goals level with the tail of the copy; at
+     this width that's most of the card, so it only clears the label. */
+  .pp-goals {
+    margin-top: var(--space-lg);
+  }
 }

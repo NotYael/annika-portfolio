@@ -7,9 +7,15 @@
  *   label  written in sentence case; the uppercase look comes from
  *          `text-transform` in CSS, not from the string
  *
- * NOTE: the footer currently renders these with `href="#"` rather than
- * the real anchors — the target sections don't all have matching ids
- * yet. Switch it to `href={`#${id}`}` once they do.
+ * The first three ids are carried by the sections themselves — see
+ * `id="projects"` on ProjectsSection, `id="about"` on AboutSection and
+ * `id="talk"` on ContactSection. Renaming one here means renaming it
+ * there too.
+ *
+ * NOTE: `resume` has no destination. It isn't a section — it wants a
+ * file or an external URL, and there's no resume in /public yet, so both
+ * the nav and the footer render a link that goes nowhere. Give it a real
+ * target rather than an anchor when the file exists.
  */
 export const navLinks = [
   { id: 'projects', label: 'Projects' },

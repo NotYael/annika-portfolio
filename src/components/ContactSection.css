@@ -17,8 +17,14 @@
 
 /* ── Left Side ──────────────────────────────────────────────────── */
 
+/* Half the row *after* the gap is taken out, not half the row. Two flat
+   50%s plus a 24px gap come to 100% + 24px, and the pair can only absorb
+   that by shrinking — which `min-width: auto` stops them doing once the
+   144px side padding sets the floor. Below roughly 880px they give up
+   and the row spills off-screen. */
 .contact-left {
-  width: 50%;
+  width: calc(50% - var(--space-md) / 2);
+  min-width: 0;
   background: var(--color-white);
   display: flex;
   flex-direction: column;
@@ -76,8 +82,10 @@
 
 /* ── Right Side ─────────────────────────────────────────────────── */
 
+/* Sized like .contact-left — see the note there. */
 .contact-right {
-  width: 50%;
+  width: calc(50% - var(--space-md) / 2);
+  min-width: 0;
   background: var(--color-peach);
   padding: var(--gutter) var(--gutter) var(--gutter) 74px;
 }
@@ -148,8 +156,8 @@
 /* ── Mobile ─────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
-  /* Two 50% halves plus a 24px gap never fit — they can't shrink past
-     their 144px side padding, so the row spills off-screen. */
+  /* The two halves stack — well before this width there isn't room for
+     a 144px gutter on each side of two columns. */
   .contact-inner {
     flex-direction: column;
     gap: 0;

@@ -12,7 +12,7 @@ export default function Footer() {
 
         <nav className="footer-nav">
           {navLinks.map(({ id, label }) => (
-            <a key={id} href="#" className="u-label footer-nav-link">{label}</a>
+            <a key={id} href={`#${id}`} className="u-label footer-nav-link">{label}</a>
           ))}
         </nav>
       </div>
